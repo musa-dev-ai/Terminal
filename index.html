@@ -1,318 +1,235 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>WIFI spoof</title>
-    <style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample Asthma Medical Report Template</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #f0f2f5;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 22mm 20mm;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .watermark {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 56px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.06);
+      letter-spacing: 6px;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo-img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .hospital-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin: 0 0 4px;
+      text-transform: uppercase;
+    }
+
+    .sub-department {
+      font-size: 13px;
+      margin: 2px 0;
+    }
+
+    .board-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 2px 0;
+      text-transform: uppercase;
+    }
+
+    .address {
+      font-size: 12.5px;
+      margin: 2px 0;
+    }
+
+    .meta-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .meta-left {
+      text-align: left;
+    }
+
+    .meta-right {
+      text-align: right;
+    }
+
+    .date-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 40px;
+    }
+
+    .date-box {
+      text-align: left;
+    }
+
+    .date-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .date-value {
+      font-size: 18px;
+      font-weight: 700;
+      padding-left: 28px;
+    }
+
+    .salutation {
+      margin-top: 24px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .report-title {
+      margin: 18px 0 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-transform: uppercase;
+    }
+
+    .body-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-align: justify;
+    }
+
+    .body-text p {
+      margin: 0 0 14px;
+    }
+
+    .sign-off {
+      margin-top: 24px;
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .doctor-name {
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    @media print {
       body {
+        background: none;
+        padding: 0;
+      }
+
+      .page {
+        box-shadow: none;
         margin: 0;
-        background: #000;
-        color: #00ff9f;
-        font-family: monospace;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        overflow: hidden;
+        width: 100%;
+        min-height: auto;
       }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="watermark">SAMPLE TEMPLATE</div>
 
-      header {
-        font-size: 24px;
-        padding: 20px;
-        border: 2px solid #00ff9f;
-        border-radius: 12px;
-        box-shadow: 0 0 10px #00ff9f;
-        white-space: nowrap;
-        overflow: hidden;
-        width: 22ch;
-        animation: typing 2s steps(22), blink 0.8s step-end infinite alternate;
-      }
-
-      @keyframes typing {
-        from {
-          width: 0;
-        }
-        to {
-          width: 22ch;
-        }
-      }
-
-      @keyframes blink {
-        50% {
-          border-color: transparent;
-        }
-      }
-
-      form,
-      #start-command {
-        margin-top: 30px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      input,
-      #start-command input {
-        background: #001a14;
-        border: 1px solid #00ff9f;
-        color: #00ff9f;
-        padding: 8px 16px;
-        border-radius: 20px;
-        width: 280px;
-        font-size: 16px;
-      }
-
-      button {
-        margin-top: 20px;
-        padding: 10px 25px;
-        font-size: 16px;
-        border: 2px solid #00ff9f;
-        border-radius: 25px;
-        background: transparent;
-        color: #00ff9f;
-        cursor: pointer;
-      }
-
-      .message {
-        margin-top: 20px;
-        font-weight: bold;
-        font-size: 18px;
-        padding: 10px 20px;
-        border-radius: 10px;
-        display: none;
-      }
-
-      .error {
-        color: red;
-        border: 1px solid red;
-      }
-
-      .success {
-        color: lime;
-        border: 1px solid lime;
-      }
-
-      #terminal {
-        display: none;
-        margin-top: 20px;
-        width: 95%;
-        max-width: 800px;
-        height: 400px;
-        background-color: #000;
-        color: #00ff00;
-        font-family: monospace;
-        font-size: 14px;
-        padding: 20px;
-        border: 1px solid #00ff00;
-        box-shadow: 0 0 10px #00ff00;
-        overflow-y: auto;
-        white-space: pre-wrap;
-        position: relative;
-      }
-
-      #terminal::after {
-        content: "_";
-        animation: blink-cursor 1s steps(2, start) infinite;
-        color: #00ff00;
-        font-weight: bold;
-        position: absolute;
-        bottom: 20px;
-        left: 20px;
-      }
-
-      @keyframes blink-cursor {
-        50% {
-          opacity: 0;
-        }
-      }
-
-      #final-screen {
-        display: none;
-        text-align: center;
-        color: #00ff00;
-        margin-top: 20px;
-        font-family: monospace;
-      }
-
-      .big-text {
-        font-size: 32px;
-        font-weight: bold;
-        text-shadow: 0 0 8px #00ff00;
-        margin-bottom: 20px;
-      }
-
-      .wifi-list {
-        text-align: left;
-        font-size: 16px;
-        max-width: 400px;
-        margin: 0 auto;
-        opacity: 0;
-        transition: opacity 0.5s ease-in;
-      }
-
-      .wifi-item {
-        opacity: 0;
-        transition: opacity 0.5s ease-in;
-        margin-bottom: 6px;
-      }
-
-      .wifi-item.visible {
-        opacity: 1;
-      }
-    </style>
-  </head>
-  <body>
-    <header>ENTER DEVELOPER ID/CODE</header>
-
-    <form onsubmit="event.preventDefault(); verifyPassword();">
-      <input type="text" placeholder="Developer ID" required />
-      <br /><br />
-      <input
-        id="code"
-        type="password"
-        placeholder="Developer Code"
-        autocomplete="off"
-        required
+    <header class="header">
+      <img
+        src="https://www.image2url.com/r2/default/images/1795721605071-2d4195ce-1087-4552-bd9d-32f1b3815cc8.png"
+        alt="The Pizzazz Hospital Logo"
+        class="logo-img"
       />
+      <h1 class="hospital-name">THE PIZZAZZ HOSPITAL</h1>
+      <div class="sub-department">Department of Internal Medicine &amp; Respiratory Care</div>
+      <div class="board-name">MEDICAL RECORDS &amp; CLINICAL SERVICES</div>
+      <div class="address">Lagos Bypass, Challenge Expressway, Ibadan</div>
+    </header>
 
-      <button type="submit">ENGAGE ACCESS</button>
-    </form>
-
-    <div id="message" class="message"></div>
-
-    <div id="start-command" style="display: none">
-      <input
-        type="text"
-        id="cmd"
-        placeholder="Input Command"
-        onkeydown="checkEnter(event)"
-      />
-    </div>
-
-    <div id="terminal"></div>
-
-    <div id="final-screen">
-      <div class="big-text">ACCESS GRANTED !!!</div>
-      <div class="wifi-list" id="wifi-list">
-        <div class="wifi-item">📶 WiFi_404_NotFound → 🔑 bluevoid67</div>
-        <div class="wifi-item">📶 QuantumLink_21 → 🔑 z3ta-core!!</div>
-        <div class="wifi-item">📶 Access_Point_X → 🔑 3xp!r3dP@ss</div>
-        <div class="wifi-item">📶 Matrix_Gateway → 🔑 wh1t3r@bb!t</div>
-        <div class="wifi-item">📶 DeepNet42 → 🔑 ghost~1337</div>
-        <div class="wifi-item">📶 CyberCafe99 → 🔑 passw0rdLOL</div>
-        <div class="wifi-item">📶 _HiddenNetwork_ → 🔑 ???</div>
-        <div class="wifi-item">📶 NASA-Free_WiFi → 🔑 notreally123</div>
-        <div class="wifi-item">📶 DarkFiber → 🔑 s1l3nt$shark</div>
-        <div class="wifi-item">📶 MidnightWave → 🔑 h@ckmeifyoucan</div>
+    <section class="meta-grid">
+      <div class="meta-left">
+        <div>Our Ref: TPH/MED/RESP/014</div>
+        <div style="margin-top: 10px;">Year Ref: TPH/HMB/IBD/VOL1/108</div>
       </div>
+      <div class="meta-right">
+        <div>Phone: +234 805 505 3980</div>
+        <div>Email: info@thepizzazzhospital.org</div>
+      </div>
+    </section>
+
+    <section class="date-row">
+      <div class="date-box">
+        <div class="date-label">Date:</div>
+        <div class="date-value">26/11/2026</div>
+      </div>
+    </section>
+
+    <div class="salutation">To Whom It May Concern</div>
+
+    <div class="report-title">
+      RE: MEDICAL REPORT ON TOLU-OSEWUNDO HARMONY<br />
+      17YRS (DOB: 16/05/2009) HOSP. NO: [00671]
     </div>
 
-    <script>
-      const secret = atob("bmVvbnNoYXJrMTIz"); // 'nenshark12'
+    <main class="body-text">
+      <p>
+        The above-named patient presented at the outpatient unit of this facility with intermittent episodes of mild shortness of breath, dry cough, and occasional chest tightness, particularly upon exposure to dust and cold air. Physical examination and respiratory evaluation were conducted, revealing mild expiratory wheezing without signs of acute respiratory distress.
+      </p>
 
-      function verifyPassword() {
-        const input = document.getElementById("code").value.trim();
-        const message = document.getElementById("message");
-        const terminal = document.getElementById("terminal");
-        const finalScreen = document.getElementById("final-screen");
-        const startCmd = document.getElementById("start-command");
+      <p>
+        Following clinical review at the general outpatient department, the patient was evaluated by the respiratory care unit where lung function assessment and peak expiratory flow monitoring confirmed a diagnosis of mild intermittent bronchial asthma. Conservative outpatient management with a short-acting bronchodilator rescue inhaler as needed and environmental trigger avoidance measures were prescribed.
+      </p>
 
-        if (input === secret) {
-          message.textContent = "✅ ACCESS GRANTED";
-          message.className = "message success";
-          message.style.display = "block";
-          setTimeout(() => {
-            message.style.display = "none";
-            startCmd.style.display = "flex";
-          }, 1500);
-        } else {
-          message.textContent = "⛔❌⭕‼️ ACCESS DENIED. CONTACT ADMIN FOR CODE--{WITH PAYMENT} On {+234816121137}";
-          message.className = "message error";
-          message.style.display = "block";
-          terminal.style.display = "none";
-          finalScreen.style.display = "none";
-          startCmd.style.display = "none";
-        }
-      }
+      <p>
+        The patient has been counseled on proper inhaler technique, avoidance of known respiratory irritants, and adherence to the prescribed asthma action plan. Symptoms remain well-controlled with conservative therapy, and routine follow-up visits have been scheduled to monitor respiratory stability. This report is issued at the request of the patient.
+      </p>
+    </main>
 
-      function checkEnter(event) {
-        if (event.key === "Enter") {
-          const userCmd = document.getElementById("cmd").value.trim();
-          const msg = document.getElementById("message");
-
-          if (userCmd === "") {
-            msg.textContent = "❗Enter any command to proceed.";
-            msg.className = "message error";
-            msg.style.display = "block";
-            return;
-          }
-
-          msg.style.display = "none";
-          document.getElementById("start-command").style.display = "none";
-          document.getElementById("terminal").style.display = "block";
-
-          simulateTerminal(() => {
-            document.getElementById("terminal").style.display = "none";
-            document.getElementById("final-screen").style.display = "block";
-            revealWifiList();
-          });
-        }
-      }
-
-      function simulateTerminal(callback) {
-        const terminal = document.getElementById("terminal");
-        const lines = [
-          "> For Educational Purposes Only...",
-        "> Initializing secure access protocol...",
-          "> Handshake request sent...",
-          "> Awaiting cryptographic response...",
-          "> Tunnel established.",
-          "> Injecting bypass sequence...",
-          "> Rootkit planted.",
-          "> DNS spoofing active...",
-          "> Breach flag raised.",
-          "> Internal firewall detected...",
-          "> Executing exploit: CVE-2025-0921",
-          "> Memory shell injected.",
-          "> Elevating to root access...",
-          "> File system mounted...",
-          "> Shadow credentials decrypted.",
-          "> Session hijack: success.",
-          "> Patching kernel tracer...",
-          "> Deploying fake nodes...",
-          "> Writing temp backdoor...",
-          "> Retrieving internal keys...",
-          "> █ █ █ FINAL OVERRIDE ACCEPTED █ █ █",
-          "> HACK COMPLETE.",
-        ];
-        let i = 0;
-        terminal.textContent = "";
-        const interval = setInterval(() => {
-          if (i < lines.length) {
-            terminal.textContent += lines[i++] + "\n";
-            terminal.scrollTop = terminal.scrollHeight;
-          } else {
-            clearInterval(interval);
-            setTimeout(callback, 1200);
-          }
-        }, 400);
-      }
-
-      function revealWifiList() {
-        const wifiItems = document.querySelectorAll("#wifi-list .wifi-item");
-        let idx = 0;
-        document.getElementById("wifi-list").style.opacity = 1;
-        function showNext() {
-          if (idx < wifiItems.length) {
-            wifiItems[idx].classList.add("visible");
-            idx++;
-            setTimeout(showNext, 300);
-          }
-        }
-        showNext();
-      }
-    </script>
-  </body>
+    <footer class="sign-off">
+      <div>Consultant Physician</div>
+      <div class="doctor-name">Dr. Taiwo Atere</div>
+    </footer>
+  </div>
+</body>
 </html>
